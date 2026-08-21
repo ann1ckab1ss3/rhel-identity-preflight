@@ -1,0 +1,29 @@
+RHEL Identity Preflight
+Host: rhel01.lab.example
+Domain: lab.example
+Domain controller: dc01.lab.example
+Time: 2026-08-21 20:00:00 UTC
+
+CHECK                     STATUS     DETAIL
+------------------------- ---------- ----------------------------------------
+Host identity             OK         static=rhel01.lab.example; fqdn=rhel01.lab.example
+DC forward DNS            OK         dc01.lab.example -> 192.0.2.10
+DC reverse DNS            OK         192.0.2.10 -> dc01.lab.example
+AD SRV records            OK         Kerberos and LDAP records found
+Time sync                 OK         NTP synchronized; timezone=America/New_York
+Chrony sources            OK         tracking data available
+DNS TCP/53                OK         reachable on dc01.lab.example
+Kerberos TCP/88           OK         reachable on dc01.lab.example
+LDAP TCP/389              OK         reachable on dc01.lab.example
+SMB TCP/445               OK         reachable on dc01.lab.example
+kpasswd TCP/464           OK         reachable on dc01.lab.example
+LDAPS TCP/636             OK         reachable on dc01.lab.example
+Global Catalog TCP/3268   OK         reachable on dc01.lab.example
+Identity packages         OK         required packages installed
+Existing realm            OK         lab.example
+SSSD configuration        OK         /etc/sssd/sssd.conf mode=600
+SSSD service              OK         active
+Identity lookup           OK         testuser@lab.example resolved through NSS
+
+Note: port checks validate TCP only; required UDP flows must be tested separately.
+Overall exit code: 0
